@@ -22,4 +22,3 @@ export function normalizeImageUrl(url) {
   
   return `${serverBaseUrl}${cleanUrl}`;
 }
-

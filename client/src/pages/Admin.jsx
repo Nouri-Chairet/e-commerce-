@@ -120,7 +120,7 @@ export default function Admin() {
       return;
     }
 
-    const confirmed = window.confirm("Êtes-vous sûr de vouloir désactiver ce produit ?");
+    const confirmed = window.confirm("Êtes-vous sûr de vouloir supprimer ce produit ? Cette action est irréversible.");
     if (!confirmed) {
       return; // User cancelled
     }

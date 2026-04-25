@@ -382,9 +382,8 @@ export default function Product() {
 
           {/* Additional Info */}
           <div className="pt-4 border-t border-[#e0d5c5] space-y-2 text-sm text-[#2a2a2a]/70">
-            <p>✓ Livraison gratuite à partir de 100 DT</p>
-            <p>✓ Retours gratuits sous 30 jours</p>
             <p>✓ Paiement sécurisé</p>
+            <p>✓ Retours gratuits sous 30 jours</p>
           </div>
         </div>
       </div>

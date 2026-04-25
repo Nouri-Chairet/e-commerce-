@@ -2,6 +2,9 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const path = require("path");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+const logger = require("./utils/logger");
 
 const authRoutes = require("./routes/auth.routes");
 const productRoutes = require("./routes/product.routes");
@@ -10,38 +13,66 @@ const adminRoutes = require("./routes/admin.routes");
 const orderRoutes = require("./routes/order.routes");
 const cartRoutes = require("./routes/cart.routes");
 
+const app = express();
 
+// ─── Trust proxy (required behind Nginx) ─────────────────────
+app.set("trust proxy", 1);
 
+// ─── Security headers ────────────────────────────────────────
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }, // allow images to load cross-origin
+}));
 
+// ─── Rate limiting ───────────────────────────────────────────
+const globalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Trop de requêtes, réessayez plus tard." },
+});
+app.use(globalLimiter);
 
-const app = express(); // ✅ app est créé ici AVANT app.use
+// Strict rate limit on auth endpoints
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: { message: "Trop de tentatives, réessayez dans 15 minutes." },
+});
 
-// Parsers
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// ─── Parsers ─────────────────────────────────────────────────
+app.use(express.json({ limit: "10kb" }));
+app.use(express.urlencoded({ extended: true, limit: "10kb" }));
 app.use(cookieParser());
 
-// Static files
+// ─── Static files ────────────────────────────────────────────
 const uploadsPath = path.join(__dirname, "uploads");
 app.use("/uploads", express.static(uploadsPath));
 
-// CORS
+// ─── CORS ────────────────────────────────────────────────────
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || process.env.CLIENT_URL || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+// In development, also allow localhost
+if (process.env.NODE_ENV !== "production") {
+  ["http://localhost:5173", "http://localhost:5174", "http://localhost:3000",
+   "http://127.0.0.1:5173", "http://127.0.0.1:3000"].forEach((o) => {
+    if (!allowedOrigins.includes(o)) allowedOrigins.push(o);
+  });
+}
+
 const corsOptions = {
   origin: function (origin, callback) {
-    const allowedOrigins = [
-      process.env.CLIENT_URL || "http://localhost:5173",
-      "http://localhost:3000",
-      "http://localhost:5174",
-      "http://127.0.0.1:5173",
-      "http://127.0.0.1:3000",
-    ];
-    
-    if (!origin || origin.includes("localhost") || origin.includes("127.0.0.1")) {
-      callback(null, true);
-    } else if (allowedOrigins.includes(origin)) {
+    // Allow requests with no origin (mobile apps, curl, server-to-server)
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(null, true);
+      logger.warn(`CORS blocked origin: ${origin}`);
+      callback(new Error(`Origin ${origin} not allowed by CORS`));
     }
   },
   credentials: true,
@@ -51,10 +82,13 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-// Routes
+// ─── Routes ──────────────────────────────────────────────────
 app.get("/api/health", (req, res) => {
   res.json({ ok: true, message: "API is running ✅" });
 });
+
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
@@ -62,10 +96,18 @@ app.use("/api/uploads", uploadRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/cart", cartRoutes);
-// Error handler (upload multer etc.)
+
+// ─── Global error handler ────────────────────────────────────
 app.use((err, req, res, next) => {
-  if (err) return res.status(400).json({ message: err.message || "Error" });
-  return next();
+  logger.error(err.message, { stack: err.stack, url: req.originalUrl, method: req.method });
+
+  const status = err.status || 500;
+  const message =
+    process.env.NODE_ENV === "production"
+      ? "Erreur interne du serveur."
+      : err.message || "Error";
+
+  return res.status(status).json({ message });
 });
 
 module.exports = app;

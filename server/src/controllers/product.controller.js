@@ -1,6 +1,11 @@
 const Product = require("../models/Product");
 const slugify = require("../utils/slugify");
 
+// Escape regex special characters to prevent ReDoS
+function escapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 // ✅ PUBLIC - list products
 exports.list = async (req, res) => {
   try {
@@ -8,7 +13,7 @@ exports.list = async (req, res) => {
 
     const filter = { isActive: true };
 
-    if (q) filter.title = { $regex: q, $options: "i" };
+    if (q) filter.title = { $regex: escapeRegex(q), $options: "i" };
     if (category) filter.category = category;
 
     if (minPrice || maxPrice) {
@@ -130,7 +135,7 @@ exports.update = async (req, res) => {
   }
 };
 
-// ✅ ADMIN - delete (soft)
+// ✅ ADMIN - delete (hard)
 exports.remove = async (req, res) => {
   try {
     const productId = req.params.id;
@@ -139,17 +144,14 @@ exports.remove = async (req, res) => {
       return res.status(400).json({ message: "ID produit manquant." });
     }
 
-    const product = await Product.findById(productId);
+    const product = await Product.findByIdAndDelete(productId);
     if (!product) {
       return res.status(404).json({ message: "Produit introuvable." });
     }
 
-    product.isActive = false;
-    await product.save();
-
     return res.json({ 
       ok: true, 
-      message: "Produit désactivé ✅"
+      message: "Produit supprimé ✅"
     });
   } catch (err) {
     return res.status(500).json({ message: "Erreur serveur.", error: err.message });

@@ -193,10 +193,10 @@ export default function Home() {
                 <span>📩</span> contact@sancymode.com
               </p>
               <p className="flex items-center gap-2">
-                <span>📞</span> +216 XX XXX XXX
+                <span>📞</span> +216 53 400 900
               </p>
               <p className="flex items-center gap-2">
-                <span>📍</span> Tunis / Ariana
+                <span>📍</span> Monastir
               </p>
             </div>
           </div>

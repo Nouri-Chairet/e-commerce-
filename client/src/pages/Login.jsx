@@ -71,7 +71,7 @@ export default function Login() {
       nav("/");
     } catch (e2) {
       if (e2?.code === "ECONNREFUSED" || e2?.message?.includes("Network Error") || e2?.message?.includes("se connecter au serveur")) {
-        setErr("Erreur réseau : Le serveur n'est pas accessible. Vérifiez que le serveur est en cours d'exécution sur http://localhost:5000");
+        setErr("Erreur réseau : Le serveur n'est pas accessible. Vérifiez votre connexion.");
       } else {
         const m = e2?.response?.data?.message || e2?.message || "Erreur. Vérifie tes informations.";
         setErr(m);

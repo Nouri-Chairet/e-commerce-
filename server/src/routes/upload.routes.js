@@ -2,20 +2,19 @@ const router = require("express").Router();
 const upload = require("../middleware/upload");
 const protect = require("../middleware/protect");
 const adminOnly = require("../middleware/adminOnly");
+const logger = require("../utils/logger");
 
-// Helper to get base URL
+// Helper to get base URL (works behind Nginx proxy)
 function getBaseUrl(req) {
-  // Use environment variable if set
+  // Use environment variable if set (recommended for production)
   if (process.env.BASE_URL) {
     return process.env.BASE_URL;
   }
-  
-  // Use the request's host which should already include the port
-  const protocol = req.protocol || "http";
-  const host = req.get("host") || "localhost:5000";
-  
-  // req.get("host") already includes the port if it's not standard
-  return `${protocol}://${host}`;
+
+  // Behind a proxy, use X-Forwarded headers
+  const proto = req.get("X-Forwarded-Proto") || req.protocol || "http";
+  const host = req.get("X-Forwarded-Host") || req.get("host") || "localhost:5000";
+  return `${proto}://${host}`;
 }
 
 // multiple: "images" => champ form-data
@@ -32,7 +31,7 @@ router.post(
       }
 
       const baseUrl = getBaseUrl(req);
-      
+
       const data = files.map((f) => ({
         url: `${baseUrl}/uploads/${f.filename}`,
         publicId: f.filename,
@@ -40,14 +39,14 @@ router.post(
 
       res.status(201).json({ images: data });
     } catch (err) {
-      console.error("Upload error:", err);
-      res.status(500).json({ message: "Erreur upload images.", error: err.message });
+      logger.error("Upload error:", err);
+      res.status(500).json({ message: "Erreur upload images." });
     }
   },
   // Error handler for multer
   (err, req, res, next) => {
     if (err) {
-      console.error("Multer error:", err);
+      logger.error("Multer error:", err);
       if (err.code === "LIMIT_FILE_SIZE") {
         return res.status(400).json({ message: "Fichier trop volumineux (max 5MB)." });
       }
