@@ -3,12 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../context/Api";
-import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, AlertCircle } from "lucide-react";
+import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, AlertCircle, CreditCard, Banknote, ShieldCheck } from "lucide-react";
 import { normalizeImageUrl } from "../utils/imageUrl";
+import MockPayment from "../components/MockPayment";
 
 export default function Cart() {
   const { items, subtotal, loading, setItemQty, refreshCart } = useCart();
-  const { user } = useAuth();
+  const { user, me } = useAuth();
   const navigate = useNavigate();
 
   const [updating, setUpdating] = useState({});
@@ -27,7 +28,8 @@ export default function Cart() {
     country: "Tunisia",
   });
 
-  const paymentMethod = "cod"; // Only cash on delivery
+  const [selectedPayment, setSelectedPayment] = useState("cod");
+  const [showMockPayment, setShowMockPayment] = useState(false);
 
   // Shipping price is always 7 DT
   const shippingPrice = 7;
@@ -70,7 +72,7 @@ export default function Cart() {
   }
 
   async function handlePlaceOrder(e) {
-    e.preventDefault();
+    if (e) e.preventDefault();
     setError("");
     setSuccess("");
 
@@ -82,6 +84,11 @@ export default function Cart() {
 
     if (items.length === 0) {
       setError("Votre panier est vide");
+      return;
+    }
+
+    if (selectedPayment === "online" && !showMockPayment) {
+      setShowMockPayment(true);
       return;
     }
 
@@ -99,13 +106,17 @@ export default function Cart() {
         items: orderItems,
         shippingAddress,
         shippingPrice,
-        paymentMethod,
+        paymentMethod: selectedPayment,
+        paymentStatus: selectedPayment === "online" ? "paid" : "pending",
       });
 
       // Clear cart after successful order
       await refreshCart();
+      // Refresh user data (points, rank)
+      if (me) await me();
       
       setSuccess("Commande passée avec succès !");
+      setShowMockPayment(false);
       
       // Redirect to orders page after 2 seconds
       setTimeout(() => {
@@ -175,7 +186,8 @@ export default function Cart() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className="zellige-bg min-h-screen">
+      <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="text-3xl font-semibold mb-8" style={{ fontFamily: "Playfair Display, serif" }}>
         Mon Panier
       </h1>
@@ -211,7 +223,7 @@ export default function Cart() {
         {/* Order Summary & Checkout */}
         <div className="lg:col-span-1">
           <div className="sticky top-8">
-            <div className="rounded-2xl border border-[#e0d5c5] bg-white p-6 space-y-6">
+            <div className="ornate-border bg-white p-6 space-y-6 shadow-xl">
               <h2 className="text-lg font-semibold text-[#1a1a1a]">Résumé de la commande</h2>
 
               {/* Totals */}
@@ -325,9 +337,57 @@ export default function Cart() {
                 </div>
 
                 {/* Payment Info */}
-                <div className="rounded-lg bg-[#efe7dd] p-3">
-                  <p className="text-sm font-medium mb-1 text-[#1a1a1a]">Paiement à la livraison</p>
-                  <p className="text-xs text-[#2a2a2a]/70">Vous payez 7 DT à la livraison</p>
+                <div className="space-y-3">
+                  <h3 className="text-sm font-medium">Mode de paiement</h3>
+                  
+                  <div className="grid grid-cols-1 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPayment("cod")}
+                      className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-all ${
+                        selectedPayment === "cod"
+                          ? "border-[#1a1a1a] bg-[#faf8f3]"
+                          : "border-[#e0d5c5] hover:border-[#d4c4b0]"
+                      }`}
+                    >
+                      <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center ${selectedPayment === "cod" ? "border-[#1a1a1a]" : "border-[#e0d5c5]"}`}>
+                        {selectedPayment === "cod" && <div className="h-2.5 w-2.5 rounded-full bg-[#1a1a1a]" />}
+                      </div>
+                      <div className="flex-1 text-left">
+                        <p className="text-sm font-semibold text-[#1a1a1a]">Paiement à la livraison</p>
+                        <p className="text-[10px] text-[#6b6b6b] uppercase tracking-wider font-bold">Standard</p>
+                      </div>
+                      <Banknote className="h-5 w-5 text-[#6b6b6b]" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPayment("online")}
+                      className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-all ${
+                        selectedPayment === "online"
+                          ? "border-[#1a1a1a] bg-[#faf8f3]"
+                          : "border-[#e0d5c5] hover:border-[#d4c4b0]"
+                      }`}
+                    >
+                      <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center ${selectedPayment === "online" ? "border-[#1a1a1a]" : "border-[#e0d5c5]"}`}>
+                        {selectedPayment === "online" && <div className="h-2.5 w-2.5 rounded-full bg-[#1a1a1a]" />}
+                      </div>
+                      <div className="flex-1 text-left">
+                        <p className="text-sm font-semibold text-[#1a1a1a]">Paiement en ligne</p>
+                        <p className="text-[10px] text-[#800020] uppercase tracking-wider font-bold">Mock Payment Gateway</p>
+                      </div>
+                      <CreditCard className="h-5 w-5 text-[#6b6b6b]" />
+                    </button>
+                  </div>
+
+                  {selectedPayment === "online" && (
+                    <div className="p-3 bg-blue-50 border border-blue-100 rounded-xl flex items-start gap-2">
+                      <ShieldCheck className="h-4 w-4 text-blue-500 mt-0.5" />
+                      <p className="text-[11px] text-blue-700 leading-tight">
+                        Le paiement en ligne est sécurisé. Vous serez redirigé vers une interface de simulation de paiement.
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Place Order Button */}
@@ -357,7 +417,22 @@ export default function Cart() {
           </div>
         </div>
       </div>
+
+      {/* Mock Payment Modal */}
+      {showMockPayment && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowMockPayment(false)} />
+          <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in duration-300">
+            <MockPayment 
+              total={total} 
+              onPaymentSuccess={() => handlePlaceOrder()} 
+              onCancel={() => setShowMockPayment(false)} 
+            />
+          </div>
+        </div>
+      )}
     </div>
+  </div>
   );
 }
 
@@ -373,7 +448,7 @@ function CartItem({ item, onUpdateQty, onRemove, updating, removing }) {
   const itemTotal = Number(item.price) * Number(item.qty);
 
   return (
-    <div className="flex gap-4 p-4 border border-[#e0d5c5] rounded-2xl bg-white hover:border-[#d4c4b0] transition">
+    <div className="flex gap-4 p-4 ornate-border bg-white shadow-md hover:shadow-xl transition-all duration-500">
       {/* Image */}
       <Link to={`/product/${item.slug || item.productId}`} className="flex-shrink-0">
         <div className="w-24 h-24 rounded-lg overflow-hidden bg-[#f7f3ee]">

@@ -10,6 +10,7 @@ import Cart from "./pages/Cart";
 import Product from "./pages/Product";
 import Admin from "./pages/Admin";
 import Orders from "./pages/Orders";
+import Profile from "./pages/Profile";
 
 import { useAuth } from "./context/AuthContext";
 
@@ -47,6 +48,7 @@ export default function App() {
           }
         />
         <Route path="/orders" element={<Orders />} />
+        <Route path="/profile" element={<Profile />} />
 
         {/* fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

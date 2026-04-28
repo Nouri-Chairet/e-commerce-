@@ -120,7 +120,8 @@ export default function Shop() {
   const totalPages = Math.ceil(total / 12);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className="zellige-bg min-h-screen">
+      <div className="mx-auto max-w-7xl px-4 py-8">
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
@@ -268,7 +269,8 @@ export default function Shop() {
         </div>
       </div>
     </div>
-  );
+  </div>
+    );
 }
 
 function FiltersSidebar({
@@ -442,7 +444,7 @@ function ProductCard({ product, onAddToCart }) {
       to={`/product/${product.slug}`}
       className="group block"
     >
-      <div className="relative overflow-hidden rounded-2xl border border-[#e0d5c5] bg-white transition hover:border-[#d4c4b0] hover:shadow-lg">
+      <div className="relative overflow-hidden ornate-border bg-white transition-all duration-500 hover:shadow-2xl">
         {/* Image */}
         <div className="aspect-square bg-[#f7f3ee] relative overflow-hidden">
           {imageUrl ? (
@@ -459,7 +461,7 @@ function ProductCard({ product, onAddToCart }) {
 
           {/* Discount Badge */}
           {hasDiscount && (
-            <div className="absolute top-3 left-3 bg-[#d4a574] text-white text-xs font-medium px-2 py-1 rounded-full shadow-sm">
+            <div className="absolute top-3 left-3 bg-[#800020] text-white text-xs font-medium px-2 py-1 rounded-full shadow-sm">
               -{Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)}%
             </div>
           )}

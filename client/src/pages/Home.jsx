@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../context/Api";
-import heroImage from "../assets/images.jpg";
+import heroImage from "../assets/tradivarus_hero.jpg";
 import { normalizeImageUrl } from "../utils/imageUrl";
 
 export default function Home() {
@@ -41,38 +41,37 @@ export default function Home() {
   }, [items]);
 
   return (
-    <main className="bg-white">
+    <main className="zellige-bg min-h-screen">
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#faf8f3] via-[#f5f1e8] to-[#e8e0d3]">
         <div className="mx-auto max-w-7xl px-4 py-20 lg:py-28 grid gap-12 lg:grid-cols-2 items-center">
           <div>
             <p className="text-xs uppercase tracking-wider text-[#6b6b6b] font-medium mb-4">
-              SancyMode • Mode Féminine
+              Tradivarus • Artisanat Tunisien
             </p>
 
             <h1
               className="text-5xl lg:text-7xl leading-[1.1] text-[#1a1a1a] mb-6"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              Élégance pour <br /> chaque instant
+              L'âme de la <br /> Tunisie chez vous
             </h1>
 
             <p className="text-lg text-[#3a3a3a] leading-relaxed max-w-xl mb-8">
-              Découvrez une collection soignée de pièces tendances et confortables. 
-              Paiement à la livraison, service premium.
+              Découvrez une collection unique de vêtements traditionnels et d'objets d'artisanat tunisien faits main avec passion.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/shop"
-                className="h-14 px-8 rounded-full bg-[#d4a574] text-white text-sm font-semibold grid place-items-center hover:bg-[#b8936a] transition-all duration-200 shadow-md hover:shadow-lg"
+                className="h-14 px-8 rounded-full bg-[#800020] text-white text-sm font-semibold grid place-items-center hover:bg-[#5e0018] transition-all duration-200 shadow-md hover:shadow-lg"
               >
                 Découvrir la collection
               </Link>
 
               <Link
                 to="/last-arrivals"
-                className="h-14 px-8 rounded-full border-2 border-[#d4a574] text-[#d4a574] text-sm font-semibold grid place-items-center hover:bg-[#d4a574] hover:text-white transition-all duration-200"
+                className="h-14 px-8 rounded-full border-2 border-[#800020] text-[#800020] text-sm font-semibold grid place-items-center hover:bg-[#800020] hover:text-white transition-all duration-200"
               >
                 Nouveautés
               </Link>
@@ -80,15 +79,15 @@ export default function Home() {
 
             <div className="mt-10 flex gap-8 text-sm">
               <div>
-                <p className="font-semibold text-[#d4a574] mb-1">Paiement à la livraison</p>
+                <p className="font-semibold text-[#800020] mb-1">Héritage Artisanal</p>
                 <p className="text-[#6b6b6b]">Sécurisé et simple</p>
               </div>
               <div>
-                <p className="font-semibold text-[#d4a574] mb-1">Livraison rapide</p>
+                <p className="font-semibold text-[#800020] mb-1">Fait Main</p>
                 <p className="text-[#6b6b6b]">Partout en Tunisie</p>
               </div>
               <div>
-                <p className="font-semibold text-[#d4a574] mb-1">Support 24/7</p>
+                <p className="font-semibold text-[#800020] mb-1">100% Tunisien</p>
                 <p className="text-[#6b6b6b]">Toujours disponible</p>
               </div>
             </div>
@@ -96,10 +95,10 @@ export default function Home() {
 
           {/* right visual */}
           <div className="relative">
-            <div className="aspect-[4/5] rounded-3xl border border-[#e8e0d3] bg-white shadow-2xl overflow-hidden">
+            <div className="aspect-[4/5] ornate-border bg-white shadow-2xl overflow-hidden group">
               <img
                 src={heroImage}
-                alt="SancyMode hero"
+                alt="Tradivarus hero"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -107,15 +106,18 @@ export default function Home() {
             <div className="absolute -bottom-8 -left-8 hidden lg:block">
               <div className="rounded-2xl border border-[#e8e0d3] bg-white/95 backdrop-blur-sm px-6 py-4 shadow-xl">
                 <p className="text-xs uppercase tracking-wider text-[#6b6b6b] font-medium">Nouvelle collection</p>
-                <p className="mt-2 text-base font-semibold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>Collection Hiver 2024</p>
+                <p className="mt-2 text-base font-semibold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>Tradition & Modernité</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <div className="arabesque-divider mx-auto max-w-4xl" />
+
       {/* NEW ARRIVALS */}
-      <section className="mx-auto max-w-7xl px-4 py-20 bg-white">
+      <section className="mx-auto max-w-7xl px-4 py-20 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#800020]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
         <div className="flex items-end justify-between gap-4 mb-12">
           <div>
             <h2 className="text-4xl font-semibold text-[#1a1a1a] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -128,7 +130,7 @@ export default function Home() {
 
           <Link
             to="/shop"
-            className="text-sm font-medium text-[#d4a574] hover:text-[#b8936a] underline underline-offset-4 transition-colors"
+            className="text-sm font-medium text-[#800020] hover:text-[#5e0018] underline underline-offset-4 transition-colors"
           >
             Voir tout →
           </Link>
@@ -159,16 +161,18 @@ export default function Home() {
         )}
       </section>
 
+      <div className="arabesque-divider mx-auto max-w-4xl" />
+
       {/* PRO SECTION */}
       <section className="bg-gradient-to-b from-white to-[#faf8f3] py-20">
         <div className="mx-auto max-w-7xl px-4 grid gap-8 lg:grid-cols-3">
           <Feature
-            title="Qualité Premium"
-            text="Sélection soignée de tissus et finitions pour une expérience luxueuse au quotidien."
+            title="Artisanat Authentique"
+            text="Chaque pièce est fabriquée par des artisans tunisiens talentueux, préservant des techniques séculaires."
           />
           <Feature
-            title="Retours Faciles"
-            text="Échanges et retours simplifiés avec un support client réactif et professionnel."
+            title="Matériaux Nobles"
+            text="Soie, laine, cuivre et céramique : nous n'utilisons que les meilleurs matériaux de notre terre."
           />
           <Feature
             title="Livraison Rapide"
@@ -182,15 +186,15 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 py-16 grid gap-12 lg:grid-cols-3">
           <div>
             <h3 className="text-2xl font-semibold text-[#1a1a1a] mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              SancyMode
+              Tradivarus
             </h3>
             <p className="text-[#6b6b6b] leading-relaxed mb-6">
-              Boutique de mode féminine élégante. Paiement à la livraison, service client premium.
+              Votre destination pour l'artisanat et la mode traditionnelle tunisienne. Un héritage partagé avec amour.
             </p>
 
             <div className="space-y-2 text-sm text-[#6b6b6b]">
               <p className="flex items-center gap-2">
-                <span>📩</span> contact@sancymode.com
+                <span>📩</span> contact@tradivarus.com
               </p>
               <p className="flex items-center gap-2">
                 <span>📞</span> +216 53 400 900
@@ -204,10 +208,10 @@ export default function Home() {
           <div>
             <p className="text-sm font-semibold text-[#1a1a1a] mb-4">Navigation</p>
             <div className="space-y-3 text-sm">
-              <Link className="block text-[#6b6b6b] hover:text-[#d4a574] transition-colors" to="/shop">Boutique</Link>
-              <Link className="block text-[#6b6b6b] hover:text-[#d4a574] transition-colors" to="/last-arrivals">Nouveautés</Link>
-              <Link className="block text-[#6b6b6b] hover:text-[#d4a574] transition-colors" to="/orders">Mes commandes</Link>
-              <Link className="block text-[#6b6b6b] hover:text-[#d4a574] transition-colors" to="/login">Connexion</Link>
+              <Link className="block text-[#6b6b6b] hover:text-[#800020] transition-colors" to="/shop">Boutique</Link>
+              <Link className="block text-[#6b6b6b] hover:text-[#800020] transition-colors" to="/last-arrivals">Nouveautés</Link>
+              <Link className="block text-[#6b6b6b] hover:text-[#800020] transition-colors" to="/orders">Mes commandes</Link>
+              <Link className="block text-[#6b6b6b] hover:text-[#800020] transition-colors" to="/login">Connexion</Link>
             </div>
           </div>
 
@@ -230,7 +234,7 @@ export default function Home() {
 
         <div className="border-t border-[#e8e0d3] bg-[#faf8f3]">
           <div className="mx-auto max-w-7xl px-4 py-6 text-xs text-[#6b6b6b] flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} SancyMode. Tous droits réservés.</p>
+            <p>© {new Date().getFullYear()} Tradivarus. Tous droits réservés.</p>
             <p>Conçu avec ♥ pour la mode féminine</p>
           </div>
         </div>
@@ -259,7 +263,7 @@ function ProductCard({ p }) {
   return (
     <Link
       to={`/product/${encodeURIComponent(slug)}`}
-      className="group block rounded-2xl border border-[#e8e0d3] bg-white overflow-hidden hover:shadow-2xl hover:border-[#d4a574] transition-all duration-300"
+      className="group block ornate-border bg-white overflow-hidden hover:shadow-2xl transition-all duration-500"
     >
       <div className="aspect-[4/5] bg-[#faf8f3] overflow-hidden relative">
         {imageUrl ? (
@@ -277,10 +281,9 @@ function ProductCard({ p }) {
       </div>
 
       <div className="p-5">
-        <p className="text-sm font-semibold text-[#1a1a1a] line-clamp-2 mb-2 group-hover:text-[#d4a574] transition-colors">{title}</p>
-        <p className="text-base font-bold text-[#d4a574]">{price.toFixed(2)} DT</p>
+        <p className="text-sm font-semibold text-[#1a1a1a] line-clamp-2 mb-2 group-hover:text-[#800020] transition-colors">{title}</p>
+        <p className="text-base font-bold text-[#800020]">{price.toFixed(2)} DT</p>
       </div>
     </Link>
   );
 }
-

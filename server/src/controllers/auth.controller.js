@@ -18,7 +18,7 @@ exports.register = async (req, res) => {
     setAuthCookie(res, token);
 
     return res.status(201).json({
-      user: { id: user._id, name: user.name, email: user.email, role: user.role },
+      user: { id: user._id, name: user.name, email: user.email, role: user.role, points: user.points, rank: user.rank },
     });
   } catch (err) {
     return res.status(500).json({ message: "Erreur serveur.", error: err.message });
@@ -51,7 +51,7 @@ exports.login = async (req, res) => {
     setAuthCookie(res, token);
 
     return res.json({
-      user: { id: user._id, name: user.name, email: user.email, role: user.role },
+      user: { id: user._id, name: user.name, email: user.email, role: user.role, points: user.points, rank: user.rank },
     });
   } catch (err) {
     console.error("Login error:", err);

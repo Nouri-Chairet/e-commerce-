@@ -82,13 +82,13 @@ export default function Login() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12">
-      <div className="grid lg:grid-cols-2 gap-10 items-stretch">
+    <main className="zellige-bg min-h-screen py-12">
+      <div className="mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-10 items-stretch">
         {/* LEFT (visual girly block) */}
         <section className="hidden lg:block rounded-3xl bg-gradient-to-br from-[#faf8f3] to-[#f5f1e8] border border-[#e8e0d3] p-12">
           <div className="h-full flex flex-col justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#6b6b6b] font-medium mb-4">SancyMode</p>
+              <p className="text-xs uppercase tracking-wider text-[#6b6b6b] font-medium mb-4">Tradivarus</p>
               <h1 className="text-5xl font-semibold text-[#1a1a1a] leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Bienvenue ✨
               </h1>
@@ -98,8 +98,8 @@ export default function Login() {
             </div>
 
             <div className="space-y-2 text-sm text-[#6b6b6b]">
-              <p className="font-semibold text-[#d4a574]">Paiement à la livraison</p>
-              <p>Livraison rapide • Support SancyMode</p>
+              <p className="font-semibold text-[#800020]">Paiement à la livraison</p>
+              <p>Héritage Tunisien • Support Tradivarus</p>
             </div>
           </div>
         </section>
@@ -118,7 +118,7 @@ export default function Login() {
                 onClick={() => switchMode("login")}
                 className={[
                   "px-5 py-2 text-xs font-medium rounded-full transition-all duration-200",
-                  mode === "login" ? "bg-[#d4a574] text-white shadow-sm" : "text-[#6b6b6b] hover:text-[#d4a574]",
+                  mode === "login" ? "bg-[#800020] text-white shadow-sm" : "text-[#6b6b6b] hover:text-[#800020]",
                 ].join(" ")}
               >
                 Connexion
@@ -128,7 +128,7 @@ export default function Login() {
                 onClick={() => switchMode("register")}
                 className={[
                   "px-5 py-2 text-xs font-medium rounded-full transition-all duration-200",
-                  mode === "register" ? "bg-[#d4a574] text-white shadow-sm" : "text-[#6b6b6b] hover:text-[#d4a574]",
+                  mode === "register" ? "bg-[#800020] text-white shadow-sm" : "text-[#6b6b6b] hover:text-[#800020]",
                 ].join(" ")}
               >
                 Inscription
@@ -162,7 +162,7 @@ export default function Login() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Votre nom complet"
-                  className="h-12 w-full rounded-xl border border-[#e8e0d3] bg-white px-4 text-sm text-[#1a1a1a] placeholder:text-[#6b6b6b] outline-none focus:border-[#d4a574] focus:ring-2 focus:ring-[#d4a574]/20 transition-all"
+                  className="h-12 w-full rounded-xl border border-[#e8e0d3] bg-white px-4 text-sm text-[#1a1a1a] placeholder:text-[#6b6b6b] outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/20 transition-all"
                 />
               </div>
             )}
@@ -175,7 +175,7 @@ export default function Login() {
                 placeholder="email@example.com"
                 type="email"
                 autoComplete="email"
-                className="h-12 w-full rounded-xl border border-[#e8e0d3] bg-white px-4 text-sm text-[#1a1a1a] placeholder:text-[#6b6b6b] outline-none focus:border-[#d4a574] focus:ring-2 focus:ring-[#d4a574]/20 transition-all"
+                className="h-12 w-full rounded-xl border border-[#e8e0d3] bg-white px-4 text-sm text-[#1a1a1a] placeholder:text-[#6b6b6b] outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/20 transition-all"
               />
             </div>
 
@@ -188,7 +188,7 @@ export default function Login() {
                   placeholder="••••••••"
                   type={showPwd ? "text" : "password"}
                   autoComplete={mode === "login" ? "current-password" : "new-password"}
-                  className="h-12 w-full rounded-xl border border-[#e8e0d3] bg-white pl-4 pr-12 text-sm text-[#1a1a1a] placeholder:text-[#6b6b6b] outline-none focus:border-[#d4a574] focus:ring-2 focus:ring-[#d4a574]/20 transition-all"
+                  className="h-12 w-full rounded-xl border border-[#e8e0d3] bg-white pl-4 pr-12 text-sm text-[#1a1a1a] placeholder:text-[#6b6b6b] outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/20 transition-all"
                 />
                 <button
                   type="button"
@@ -210,8 +210,8 @@ export default function Login() {
               className={[
                 "h-14 w-full rounded-xl px-6 text-sm font-semibold transition-all duration-200",
                 loading 
-                  ? "bg-[#d4a574]/50 text-white cursor-not-allowed" 
-                  : "bg-[#d4a574] text-white hover:bg-[#b8936a] shadow-md hover:shadow-lg",
+                  ? "bg-[#800020]/50 text-white cursor-not-allowed" 
+                  : "bg-[#800020] text-white hover:bg-[#5e0018] shadow-md hover:shadow-lg",
               ].join(" ")}
               type="submit"
             >

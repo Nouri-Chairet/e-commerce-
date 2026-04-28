@@ -169,7 +169,7 @@ export default function Product() {
 
             {/* Discount Badge */}
             {hasDiscount && (
-              <div className="absolute top-4 left-4 bg-[#d4a574] text-white font-semibold px-3 py-1.5 rounded-full text-sm shadow-md">
+              <div className="absolute top-4 left-4 bg-[#800020] text-white font-semibold px-3 py-1.5 rounded-full text-sm shadow-md">
                 -{discountPercent}%
               </div>
             )}
@@ -245,7 +245,7 @@ export default function Product() {
                 <span className="text-xl text-[#2a2a2a]/50 line-through">
                   {Number(product.oldPrice).toFixed(2)} DT
                 </span>
-                <span className="px-2 py-1 rounded-full text-sm font-medium bg-[#f5f1e8] text-[#b8936a] border border-[#e8e0d3]">
+                <span className="px-2 py-1 rounded-full text-sm font-medium bg-[#f5f1e8] text-[#5e0018] border border-[#e8e0d3]">
                   Économisez {Number(product.oldPrice - product.price).toFixed(2)} DT
                 </span>
               </>

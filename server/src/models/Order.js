@@ -31,8 +31,8 @@ const orderSchema = new mongoose.Schema(
     subtotal: { type: Number, required: true },
     total: { type: Number, required: true },
 
-    paymentMethod: { type: String, enum: ["cod", "card"], default: "cod" },
-    paymentStatus: { type: String, enum: ["unpaid", "paid"], default: "unpaid" },
+    paymentMethod: { type: String, enum: ["cod", "online"], default: "cod" },
+    paymentStatus: { type: String, enum: ["pending", "paid", "failed"], default: "pending" },
 
     status: {
       type: String,

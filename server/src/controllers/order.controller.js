@@ -1,10 +1,19 @@
 const Order = require("../models/Order");
 const Product = require("../models/Product");
+const User = require("../models/User");
+
+const calculateRank = (points) => {
+  if (points >= 5000) return "Diamond";
+  if (points >= 2000) return "Platinum";
+  if (points >= 1000) return "Gold";
+  if (points >= 500) return "Silver";
+  return "Bronze";
+};
 
 // USER: créer commande
 exports.create = async (req, res) => {
   try {
-    const { items, shippingAddress, shippingPrice = 0, paymentMethod = "cod" } = req.body || {};
+    const { items, shippingAddress, shippingPrice = 0, paymentMethod = "cod", paymentStatus = "pending" } = req.body || {};
 
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ message: "Panier vide." });
@@ -53,9 +62,18 @@ exports.create = async (req, res) => {
       subtotal,
       total,
       paymentMethod,
-      paymentStatus: paymentMethod === "cod" ? "unpaid" : "unpaid",
+      paymentStatus: paymentMethod === "cod" ? "pending" : paymentStatus,
       status: "pending",
     });
+
+    // Award points (1 DT = 1 point)
+    const pointsEarned = Math.floor(total);
+    const user = await User.findById(req.user.id);
+    if (user) {
+      user.points += pointsEarned;
+      user.rank = calculateRank(user.points);
+      await user.save();
+    }
 
     return res.status(201).json(order);
   } catch (err) {
